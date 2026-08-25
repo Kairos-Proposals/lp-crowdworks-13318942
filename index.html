@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairosからのご提案｜動物理学リハビリ国際協会 コーポレートサイト実装</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F2EA;
+    --bg-soft: #EDE8DA;
+    --deep: #23423B;
+    --deep-2: #1A332C;
+    --teal: #4C8C86;
+    --amber: #E0972C;
+    --ink: #1C2420;
+    --line: #C9BFA8;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans JP", sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:"Zen Kaku Gothic New", sans-serif;
+    letter-spacing:0.02em;
+  }
+
+  .en{
+    font-family:"Fraunces", serif;
+    font-optical-sizing:auto;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- 歩行軌跡モチーフ ---------- */
+  .gait-line{
+    position:relative;
+    height:2px;
+    width:100%;
+    background:repeating-linear-gradient(
+      90deg,
+      var(--teal) 0 10px,
+      transparent 10px 26px
+    );
+    opacity:0.55;
+  }
+  .gait-dot{
+    display:inline-block;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--amber);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:center;
+    background:var(--deep);
+    color:var(--bg);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-220px; top:-160px;
+    width:640px; height:640px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(224,151,44,0.28), transparent 60%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-180px; bottom:-260px;
+    width:520px; height:520px;
+    border-radius:50%;
+    border:2px solid rgba(76,140,134,0.5);
+  }
+  .hero-arc{
+    position:absolute;
+    right:6%; bottom:-40px;
+    width:280px; height:140px;
+    border-radius:280px 280px 0 0;
+    border:2px solid rgba(245,242,234,0.25);
+    border-bottom:none;
+  }
+  .hero-arc.two{
+    right:14%; bottom:-30px;
+    width:180px; height:90px;
+    border-color:rgba(224,151,44,0.4);
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    padding:120px 0 100px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 18px;
+    border:1px solid rgba(245,242,234,0.4);
+    border-radius:999px;
+    font-size:0.8rem;
+    letter-spacing:0.12em;
+    margin-bottom:36px;
+    color:var(--bg);
+  }
+  .badge .en{ color:var(--amber); font-weight:600; }
+
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.6rem);
+    font-weight:900;
+    line-height:1.5;
+    margin-bottom:22px;
+  }
+  .hero h1 span{
+    display:block;
+    color:var(--amber);
+  }
+  .hero p.lead{
+    font-size:1.02rem;
+    max-width:560px;
+    color:rgba(245,242,234,0.85);
+    margin-bottom:44px;
+  }
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    font-size:0.85rem;
+    color:rgba(245,242,234,0.7);
+  }
+  .hero-meta strong{
+    color:var(--bg);
+    font-family:"Fraunces", serif;
+    font-size:1rem;
+  }
+
+  /* ---------- section common ---------- */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .kicker{
+    font-family:"Fraunces", serif;
+    font-style:italic;
+    color:var(--teal);
+    font-size:0.95rem;
+    letter-spacing:0.06em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .sec-title{
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-weight:900;
+    color:var(--deep-2);
+    margin-bottom:20px;
+  }
+  .sec-lead{
+    max-width:640px;
+    color:#3d4a44;
+  }
+
+  /* ---------- section 2 : 理解 ---------- */
+  .understand{
+    background:var(--bg-soft);
+  }
+  .u-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:start;
+    margin-top:50px;
+  }
+  .u-quote{
+    background:var(--deep);
+    color:var(--bg);
+    padding:40px 34px;
+    border-radius:4px;
+    position:relative;
+  }
+  .u-quote::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:56px; height:4px;
+    background:var(--amber);
+  }
+  .u-quote p{
+    font-family:"Fraunces", serif;
+    font-size:1.25rem;
+    font-style:italic;
+    line-height:1.7;
+  }
+  .u-list{
+    list-style:none;
+  }
+  .u-list li{
+    display:flex;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .u-list li:first-child{ padding-top:0; }
+  .u-num{
+    font-family:"Fraunces", serif;
+    color:var(--amber);
+    font-weight:700;
+    font-size:1.1rem;
+    flex-shrink:0;
+  }
+
+  /* ---------- section 3 : 価値カード ---------- */
+  .value{
+    background:var(--bg);
+  }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+    margin-top:56px;
+  }
+  .vcard{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:34px 28px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .vcard:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px -18px rgba(35,66,59,0.35);
+  }
+  .vcard .vnum{
+    font-family:"Fraunces", serif;
+    font-size:2.4rem;
+    color:var(--bg-soft);
+    -webkit-text-stroke:1.5px var(--teal);
+    color:transparent;
+    font-weight:700;
+    margin-bottom:10px;
+    display:block;
+  }
+  .vcard h3{
+    font-size:1.08rem;
+    margin-bottom:12px;
+    color:var(--deep-2);
+  }
+  .vcard p{
+    font-size:0.9rem;
+    color:#4a564f;
+  }
+  .vcard.full{ grid-column:1 / -1; display:flex; align-items:center; gap:30px; }
+  .vcard.full .vtext{ flex:1; }
+
+  /* ---------- section 4 : スケジュール ---------- */
+  .flow{
+    background:var(--deep);
+    color:var(--bg);
+  }
+  .flow .sec-title{ color:var(--bg); }
+  .flow .kicker{ color:var(--amber); }
+  .flow .sec-lead{ color:rgba(245,242,234,0.75); }
+
+  .timeline{
+    margin-top:60px;
+    position:relative;
+    padding-left:26px;
+    border-left:2px solid rgba(245,242,234,0.25);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:46px;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-32px; top:2px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--amber);
+  }
+  .tl-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .tl-step{
+    font-family:"Fraunces", serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--amber);
+  }
+  .tl-title{
+    font-size:1.05rem;
+    font-weight:700;
+  }
+  .tl-days{
+    margin-left:auto;
+    font-size:0.8rem;
+    color:rgba(245,242,234,0.6);
+    font-family:"Fraunces", serif;
+  }
+  .tl-desc{
+    font-size:0.9rem;
+    color:rgba(245,242,234,0.75);
+    max-width:560px;
+  }
+
+  /* ---------- section 5 : closing ---------- */
+  .closing{
+    background:var(--bg-soft);
+    text-align:center;
+  }
+  .closing .sec-title{
+    margin:0 auto 18px;
+  }
+  .closing .sec-lead{
+    margin:0 auto 44px;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--amber);
+    color:var(--deep-2);
+    font-weight:700;
+    padding:18px 46px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:1rem;
+    letter-spacing:0.04em;
+    box-shadow:0 14px 28px -14px rgba(224,151,44,0.7);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{ transform:translateY(-3px); }
+
+  .foot-note{
+    margin-top:34px;
+    font-size:0.82rem;
+    color:#5c675f;
+  }
+
+  footer{
+    background:var(--deep-2);
+    color:rgba(245,242,234,0.55);
+    text-align:center;
+    padding:34px 0;
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+  }
+  footer .en{ color:var(--amber); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .u-grid{ grid-template-columns:1fr; gap:34px; }
+    .value-grid{ grid-template-columns:1fr 1fr; }
+    .vcard.full{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (max-width:560px){
+    section{ padding:72px 0; }
+    .hero-inner{ padding:100px 0 70px; }
+    .value-grid{ grid-template-columns:1fr; }
+    .hero-meta{ flex-direction:column; gap:12px; }
+    .tl-days{ margin-left:0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-arc"></div>
+  <div class="hero-arc two"></div>
+  <div class="wrap hero-inner">
+    <span class="badge">Kairos <span class="en">Proposal</span> for 動物理学リハビリ国際協会</span>
+    <h1>回復への一歩は、<br>すでにデザインされている。<span>私たちは、それを正しく歩かせます。</span></h1>
+    <p class="lead">
+      完成されたデザインを、Elementorという「歩行の器」に忠実に載せ替える仕事。
+      Kairosは、貴協会が積み上げてきたブランドの動きを一切ぶらすことなく、
+      WordPress上に再現・実装いたします。
+    </p>
+    <div class="hero-meta">
+      <div>予算感 <strong class="en">¥50,000–¥100,000</strong></div>
+      <div>制作範囲 <strong class="en">3 Pages</strong></div>
+      <div>今後 <strong class="en">継続契約 対応</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <span class="kicker">Understanding</span>
+    <h2 class="sec-title">「デザインは完成している」からこそ、<br>問われるのは再現の精度です。</h2>
+    <p class="sec-lead">
+      本募集は、ゼロから見た目を考える仕事ではありません。
+      PC・スマートフォンのデザインイメージという「歩行の型」がすでに存在し、
+      それをElementor上でどれだけ忠実に、かつ運用しやすく実装できるかが問われています。
+      Kairosは、この前提を正しく理解した上でご提案いたします。
+    </p>
+
+    <div class="u-grid">
+      <div class="u-quote">
+        <p>“ 見た目を再現するだけでなく、<br>
+        納品後に貴協会自身の手で歩き続けられる構造を残すこと。”</p>
+      </div>
+
+      <ul class="u-list">
+        <li><span class="u-num">01</span><span>トップ／私たちについて／法務規約一覧、計3ページをElementorで構築</span></li>
+        <li><span class="u-num">02</span><span>PC・スマホの完成デザインを、レイアウト調整とレスポンシブ精度で再現</span></li>
+        <li><span class="u-num">03</span><span>文章・画像・余白まで、貴協会側で自由に編集できる構成を優先</span></li>
+        <li><span class="u-num">04</span><span>今後のブランドページ追加・LP制作を見据えた継続前提の設計</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <span class="kicker">Value</span>
+    <h2 class="sec-title">Kairosがご提供できること</h2>
+    <p class="sec-lead">
+      「高級感」「信頼感」「温かみ」というブランドの体温を、
+      コードとレイアウトの精度で損なわないための5つの視点です。
+    </p>
+
+    <div class="value-grid">
+      <div class="vcard">
+        <span class="vnum">01</span>
+        <h3>ピクセルパーフェクトな再現力</h3>
+        <p>PC・スマートフォンの完成デザインを基準に、余白・行間・比率まで丁寧に合わせ込みます。デザインの意図を崩さず「そのまま形にする」ことを最優先します。</p>
+      </div>
+      <div class="vcard">
+        <span class="vnum">02</span>
+        <h3>Elementorフル編集設計</h3>
+        <p>HTMLへの直接記述は最小限に留め、テキスト・画像・ボタン・余白・レイアウトを貴協会側で自由に編集できる、ノーコード運用前提の構造で組み立てます。</p>
+      </div>
+      <div class="vcard">
+        <span class="vnum">03</span>
+        <h3>内部SEO・表示速度の配慮</h3>
+        <p>適切な見出し構造、画像最適化、Core Web Vitalsを意識した軽量な実装で、公開後の検索評価と閲覧体験の両方を支えます。</p>
+      </div>
+      <div class="vcard">
+        <span class="vnum">04</span>
+        <h3>モバイル品質の保証</h3>
+        <p>スマートフォンでの視認性・タップしやすさを丁寧に検証し、デザインの高級感と使いやすさが両立するレスポンシブ実装を行います。</p>
+      </div>
+      <div class="vcard full">
+        <span class="vnum">05</span>
+        <div class="vtext">
+          <h3>継続的なパートナーシップ</h3>
+          <p>今回の3ページ制作を起点に、ブランドページの追加、既存ページの改善、新規LP制作まで、貴協会の歩みに合わせて長期的にご支援いたします。単発の実装業者ではなく、伴走する制作チームとしてお付き合いさせてください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <span class="kicker">Process</span>
+    <h2 class="sec-title">進め方とスケジュールイメージ</h2>
+    <p class="sec-lead">目安として、着手から公開まで約2〜3週間を想定しています。ページ数や修正回数に応じて柔軟に調整いたします。</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step en">01</span>
+          <span class="tl-title">キックオフ・環境確認</span>
+          <span class="tl-days en">Day 1–2</span>
+        </div>
+        <p class="tl-desc">デザインデータ・既存WordPress環境・使用中のテーマ／プラグインを確認し、Elementorでの構築方針を確定します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step en">02</span>
+          <span class="tl-title">3ページの構築</span>
+          <span class="tl-days en">Day 3–10</span>
+        </div>
+        <p class="tl-desc">トップページ／私たちについて／法務・規約一覧ページを、デザイン通りにElementorで実装します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step en">03</span>
+          <span class="tl-title">レスポンシブ・速度調整</span>
+          <span class="tl-days en">Day 11–13</span>
+        </div>
+        <p class="tl-desc">PC・タブレット・スマートフォンの各サイズで表示を検証し、画像最適化と表示速度のチューニングを行います。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step en">04</span>
+          <span class="tl-title">レビュー・修正</span>
+          <span class="tl-days en">Day 14–17</span>
+        </div>
+        <p class="tl-desc">貴協会にご確認いただき、細かなレイアウト・余白・表現のブラッシュアップを反映します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step en">05</span>
+          <span class="tl-title">公開・運用レクチャー</span>
+          <span class="tl-days en">Day 18–20</span>
+        </div>
+        <p class="tl-desc">本番公開後、Elementorでの編集方法を簡単にご案内し、今後の運用がスムーズに行えるようサポートします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <span class="kicker">Next Step</span>
+    <h2 class="sec-title">まずは、デザインデータを<br>拝見させてください。</h2>
+    <p class="sec-lead">
+      ご共有いただいているPC・スマートフォンの完成デザインを確認のうえ、
+      実装範囲・お見積り・納期について具体的にご提案いたします。
+      継続的なご依頼も見据え、長くお付き合いできる制作パートナーを目指します。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談する</a>
+    <p class="foot-note">ご提示予算 ¥50,000〜¥100,000 の範囲でのご提案、または品質を重視したお見積りのご相談も承ります。</p>
+  </div>
+</section>
+
+<footer>
+  <span class="en">Kairos</span> — Web制作・システム開発チーム ／ 本ページは提案用に作成したLPです。
+</footer>
+
+</body>
+</html>
